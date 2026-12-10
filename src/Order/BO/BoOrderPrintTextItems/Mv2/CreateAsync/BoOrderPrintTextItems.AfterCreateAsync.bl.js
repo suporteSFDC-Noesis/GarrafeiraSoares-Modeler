@@ -150,6 +150,46 @@ if (Utils.isDefined(params.signatures)) {
   }
 }
 
+// GASO: os PDFs da encomenda saem sempre em português, seja qual for o idioma do comercial.
+// Os textos fixos estão escritos em português no próprio modelo do PDF; os textos abaixo
+// (estado, fim do documento e marca de água) são calculados aqui, por isso também em português.
+var gasoPhaseTexts = {
+  "Initial": "Inicial",
+  "Released": "Libertada",
+  "Ready": "Pronta",
+  "SendFax": "Enviada",
+  "Feedback": "Com feedback",
+  "Closed": "Fechada",
+  "Canceled": "Cancelada",
+  "Voided": "Anulada",
+  "Assigned": "Atribuída",
+  "WorkCompleted": "Concluída",
+  "HoldBack": "Retida",
+  "ForApproval": "Para aprovação",
+  "Approved": "Aprovada"
+};
+me.setGasoPhaseText(Utils.isDefined(gasoPhaseTexts[params.phase]) ? gasoPhaseTexts[params.phase] : params.phase);
+
+var gasoEndOfPrintText;
+switch (params.subType) {
+  case BLConstants.Order.DOCUMENT_TYPE_ORDER_ENTRY:
+    gasoEndOfPrintText = (documentTransactionType === "VanSalesCashInvoice" || documentTransactionType === "VanSalesNoPaymentInvoice") ? "Fim da fatura" : "Pré-Encomenda";
+    break;
+  case "Invoice":
+    gasoEndOfPrintText = (documentTransactionType === "CreditMemo") ? "Fim da nota de crédito" : "Fim da fatura";
+    break;
+  case BLConstants.Order.DOCUMENT_TYPE_DELIVERY:
+    gasoEndOfPrintText = (documentTransactionType === "CashInvoice" || documentTransactionType === "CreditInvoice") ? "Fim da fatura" : "Fim da Confirmação da Encomenda";
+    break;
+  default:
+    gasoEndOfPrintText = "Fim da fatura";
+}
+me.setEndOfPrint(gasoEndOfPrintText + " (Impresso " + Localization.localize(Utils.createDateNow(), "date", "DD/MM/YYYY") + ")");
+
+if (!Utils.isEmptyString(me.getDocumentStatus())) {
+  me.setDocumentStatus("Rascunho");
+}
+
 var promise = when.resolve(me);
 
     ///////////////////////////////////////////////////////////////////////////////////////////////

@@ -10,6 +10,8 @@
     <SimpleProperty name="signature1MediaPath" type="DomText" />
     <SimpleProperty name="signature1sysReleaseStepText" type="DomText" />
     <SimpleProperty name="signature1Name" type="DomText" />
+    <!-- GASO: estado da encomenda em português para o PDF -->
+    <SimpleProperty name="gasoPhaseText" type="DomText" />
   </SimpleProperties>
   <NestedObjects></NestedObjects>
   <ObjectLookups></ObjectLookups>

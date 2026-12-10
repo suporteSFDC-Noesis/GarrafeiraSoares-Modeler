@@ -143,6 +143,8 @@ if (result.CSTAT === true) {
       orderItem.setPricingInfo5(gasoOrigin);
       var gasoVat = gasoVatByItem[resultPkey] || { rate: 0, value: 0 };
       orderItem.setGasoVatText(gasoVat.rate + "% - " + (Math.round(gasoVat.value * 100) / 100).toFixed(2) + " " + me.getCurrency());
+      // GASO: valor da linha com IVA para o PDF (o motor deixa o GrossValueReceipt da linha a 0)
+      orderItem.setGasoGrossValueReceipt(Utils.round(result.Items[i].ValueReceipt + gasoVat.value,6,ROUNDING_TYPE.FINANCIAL));
       orderItem.setPricingInfo6(result.Items[i].PricingInfo6);
       orderItem.setPricingInfo7(result.Items[i].PricingInfo7);
       orderItem.setPricingInfo8(result.Items[i].PricingInfo8);
