@@ -54,7 +54,8 @@ var isOrderConfirmationPDF = me.getBoOrderMeta().getReportPolicy() === "Confirma
 
 //ReservedForFutureUse: In future release we will have an own button for theses phases and we have to hide the preview button
 //var orderPhase = !(me.getPhase() === BLConstants.Order.PHASE_RELEASED || me.getPhase() === BLConstants.Order.PHASE_READY || me.getPhase() === BLConstants.Order.PHASE_FEEDBACK);
-var orderPhase = true;
+// GASO: o PDF da encomenda só está disponível com a encomenda em Inicial.
+var orderPhase = me.getPhase() === BLConstants.Order.PHASE_INITIAL;
 
 //Logic to display or hide the button base on Document Type
 var visible = (orderPhase && (orderDocument || invoiceDocument || (deliveryDocument && isOrderConfirmationPDF)));

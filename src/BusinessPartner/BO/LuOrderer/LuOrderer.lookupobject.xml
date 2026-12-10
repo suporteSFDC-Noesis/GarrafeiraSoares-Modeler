@@ -13,6 +13,7 @@
     <SimpleProperty name="payerValidThru" type="DomDate" dataSourceProperty="payerValidThru" />
     <SimpleProperty name="paymentMode" type="DomPaymentMethod" dataSourceProperty="paymentMode" />
     <SimpleProperty name="gasoPaymentDays" type="DomInteger" dataSourceProperty="gasoPaymentDays" />
+    <SimpleProperty name="gasoVat" type="DomString" dataSourceProperty="gasoVat" />
   </SimpleProperties>
   <Methods></Methods>
 </LookupObject>

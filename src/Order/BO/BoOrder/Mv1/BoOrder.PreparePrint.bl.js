@@ -53,6 +53,36 @@ function preparePrint(loCpConditionTemplateText){
     
 var cndCpMetaPKeyForEmpties = "00100000007hnjlk"; //hard coded to Empties Total as discussed with PO
 
+// GASO: os nomes das condições de pricing só existem em inglês no Salesforce (a org de vendas 0001 tem só "en").
+// Para o PDF sair em português, traduzimos aqui os nomes dos passos que podem ser impressos.
+// Um nome que não esteja na lista sai como está no Salesforce.
+var gasoConditionTextsPt = {
+  "Base Price": "Preço base",
+  "Special Price": "Preço especial",
+  "Manual Special Price": "Preço especial manual",
+  "Reward: Special Base Price": "Bónus: preço base especial",
+  "Manual Discount (%)": "Desconto manual (%)",
+  "Total % Discount": "Total de descontos (%)",
+  "Total Net Value": "Total líquido",
+  "CT_Scale_P_Q_F": "Desconto por escalão de quantidade (%)",
+  "Reward: Percentage Discount": "Bónus: desconto (%)",
+  "Reward: Amount per Unit": "Bónus: valor por unidade",
+  "Reward: Flat Rate": "Bónus: valor fixo",
+  "Compliance Flat Rate Value (Header)": "Valor fixo de cumprimento",
+  "Free Item Grouping (To-Scale)": "Artigos grátis",
+  "Manual Header Discount (%)": "Desconto manual na encomenda (%)",
+  "Add Free Item": "Artigo grátis",
+  "Bad/Good Allowance": "Bonificação",
+  "Total Discount": "Total de descontos",
+  "Freight Surcharge for Customer": "Taxa de transporte",
+  "Deposit (Logistic Unit only)": "Depósito de vasilhame",
+  "Total Value Receipt": "Total sem IVA",
+  "Included Taxes": "IVA incluído"
+};
+var gasoTranslateConditionText = function(text) {
+  return Utils.isDefined(text) && Utils.isDefined(gasoConditionTextsPt[text]) ? gasoConditionTextsPt[text] : text;
+};
+
 var buildSdoConditions = function(pricingInfoJson, orderItem) {
   var conditions = [];
   for (var i = 0; i < pricingInfoJson.length; i++) {
@@ -111,6 +141,7 @@ var buildSdoConditions = function(pricingInfoJson, orderItem) {
         sdoCondition.cpIsPrintRelevant = currentPricingInfo.cpIsPrintRelevant;
       }
 
+      sdoCondition.text1 = gasoTranslateConditionText(sdoCondition.text1);
       conditions.push(sdoCondition);
     }
   }
