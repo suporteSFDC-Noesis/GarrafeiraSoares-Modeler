@@ -37,6 +37,9 @@
     <SimpleProperty name="gasoPaymentConditionText" type="DomString" storable="false" dataSourceProperty="gasoPaymentConditionText" />
     <SimpleProperty name="gasoPaymentDays" type="DomInteger" storable="false" dataSourceProperty="gasoPaymentDays" />
     <SimpleProperty name="gasoLiableBalance" type="DomDecimal" storable="false" dataSourceProperty="gasoLiableBalance" />
+    <SimpleProperty name="gasoActionIndicator" type="DomString" storable="false" dataSourceProperty="gasoActionIndicator" />
+    <SimpleProperty name="gasoAvailableBalance" type="DomDecimal" storable="false" dataSourceProperty="gasoAvailableBalance" />
+    <SimpleProperty name="gasoTempBalanceText" type="DomString" storable="false" dataSourceProperty="gasoTempBalanceText" />
     <SimpleProperty name="gasoCreditLimit" type="DomDecimal" storable="false" dataSourceProperty="gasoCreditLimit" />
     <SimpleProperty name="gasoStatus" type="DomString" storable="false" dataSourceProperty="gasoStatus" />
     <SimpleProperty name="gasoStatusText" type="DomString" storable="false" dataSourceProperty="gasoStatusText" />

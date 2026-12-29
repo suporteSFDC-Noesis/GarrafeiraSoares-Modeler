@@ -14,6 +14,12 @@
     <SimpleProperty name="paymentMode" type="DomPaymentMethod" dataSourceProperty="paymentMode" />
     <SimpleProperty name="gasoPaymentDays" type="DomInteger" dataSourceProperty="gasoPaymentDays" />
     <SimpleProperty name="gasoVat" type="DomString" dataSourceProperty="gasoVat" />
+    <SimpleProperty name="gasoPaymentCondition" type="DomString" dataSourceProperty="gasoPaymentCondition" />
+    <SimpleProperty name="gasoPaymentConditionText" type="DomString" dataSourceProperty="gasoPaymentConditionText" />
+    <SimpleProperty name="gasoAction" type="DomString" dataSourceProperty="gasoAction" />
+    <SimpleProperty name="gasoActionText" type="DomString" dataSourceProperty="gasoActionText" />
+    <SimpleProperty name="gasoOrderCredit" type="DomDecimal" dataSourceProperty="gasoOrderCredit" />
+    <SimpleProperty name="gasoPendingOrders" type="DomDecimal" dataSourceProperty="gasoPendingOrders" />
   </SimpleProperties>
   <Methods></Methods>
 </LookupObject>

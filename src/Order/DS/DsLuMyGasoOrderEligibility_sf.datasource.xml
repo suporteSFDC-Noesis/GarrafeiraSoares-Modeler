@@ -4,6 +4,7 @@
   // GASO: regras para abrir uma encomenda (sem ligação) e rascunho existente do cliente.
   // blockReason: '' (pode encomendar) | 'Status' | 'Financial' | 'NoPrice'
   // Situação Financeira que bloqueia: provisoriamente só '1' (Registo Inativo), até à lista definitiva.
+  // US 61629: a Ação do Artsoft 01, 05, 06 ou 07 também bloqueia (motivo Financial), exceto P.P. (condição 1 ou 20), como no browser.
   var customerPKey = Utils.convertForDBParam(jsonQuery.customerPKey, "DomPKey");
   var sqlParams = { customerPKey: customerPKey };
 
@@ -11,6 +12,7 @@
   sqlStmt += "CASE ";
   sqlStmt += "WHEN IFNULL(Account.GASO_Status__c, '') NOT IN ('Approved', 'ApprovedWithoutCredit') THEN 'Status' ";
   sqlStmt += "WHEN IFNULL(Account.GASO_FinantialStatus__c, '') IN ('1') THEN 'Financial' ";
+  sqlStmt += "WHEN IFNULL(Account.GASO_PaymentCondition__c, '') NOT IN ('1', '20') AND IFNULL(Account.GASO_Action__c, '') IN ('01', '05', '06', '07') THEN 'Financial' ";
   sqlStmt += "WHEN TRIM(IFNULL(Account.GASO_DocumentSeries__c, '')) = '' AND IFNULL(Account.GASO_PricingTable__c, 0) <= 0 ";
   sqlStmt += "  AND NOT EXISTS (SELECT 1 FROM CP_Pricing_Condition__c WHERE CP_Pricing_Condition__c.IsDeleted <> '1' ";
   sqlStmt += "    AND (CP_Pricing_Condition__c.Replication_Account__c = Account.Id OR CP_Pricing_Condition__c.Merged_Key__c LIKE Account.Id || '+%' ";

@@ -349,6 +349,12 @@
                 <Binding target="Value" binding="ProcessContext::CustomerDetail.gasoFinantialStatusText" bindingMode="ONE_WAY" />
               </Bindings>
             </InputArea>
+            <InputArea name="GASOActionIndicator" editable="false">
+              <Bindings>
+                <Resource target="Label" type="Label" id="GASOActionIndicatorId" defaultLabel="Indicador da Ação Financeira" />
+                <Binding target="Value" binding="ProcessContext::CustomerDetail.gasoActionIndicator" bindingMode="ONE_WAY" />
+              </Bindings>
+            </InputArea>
             <InputArea name="GASOPaymentCondition" editable="false">
               <Bindings>
                 <Resource target="Label" type="Label" id="GASOPaymentConditionId" defaultLabel="Cond. Pagamento" />
@@ -365,6 +371,18 @@
               <Bindings>
                 <Resource target="Label" type="Label" id="GASOCreditLimitId" defaultLabel="Plafond" />
                 <Binding target="Value" type="Decimal" binding="ProcessContext::CustomerDetail.gasoCreditLimit" bindingMode="ONE_WAY" />
+              </Bindings>
+            </InputArea>
+            <InputArea name="GASOAvailableBalance" editable="false">
+              <Bindings>
+                <Resource target="Label" type="Label" id="GASOAvailableBalanceId" defaultLabel="Saldo Disponível" />
+                <Binding target="Value" type="Decimal" binding="ProcessContext::CustomerDetail.gasoAvailableBalance" bindingMode="ONE_WAY" />
+              </Bindings>
+            </InputArea>
+            <InputArea name="GASOTempBalance" editable="false">
+              <Bindings>
+                <Resource target="Label" type="Label" id="GASOTempBalanceId" defaultLabel="Saldo Provisório" />
+                <Binding target="Value" binding="ProcessContext::CustomerDetail.gasoTempBalanceText" bindingMode="ONE_WAY" />
               </Bindings>
             </InputArea>
             <InputArea name="GASOIdentifier" editable="false">

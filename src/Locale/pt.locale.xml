@@ -4200,6 +4200,8 @@
         <Label id="GasoDueDateEmpty" text="Indique a data de vencimento." translationStatus="7"/>
         <Label id="GasoDueDateBeforeToday" text="A data de vencimento não pode ser anterior a hoje." translationStatus="7"/>
         <Label id="GasoDueDateTooLarge" text="A data de vencimento tem de estar dentro do prazo da condição de pagamento (#days# dias): no máximo #maxDate#." translationStatus="7"/>
+        <Label id="GasoCreditBlockedAction" text="A situação financeira do cliente (#action#) não permite criar nem submeter encomendas." translationStatus="7"/>
+        <Label id="GasoCreditExceeded" text="O total da encomenda (#total# €) excede o crédito disponível do cliente (#available# €), que desconta do Plafond Disponível as encomendas já enviadas que o Artsoft ainda não descontou. Reduza a encomenda ou submeta um Pedido de Alteração de Crédito." translationStatus="7"/>
         <Label id="CasSdoDeliveryDateNull" text="Introduza uma data de entrega." translationStatus="7"/>
         <Label id="CasSdoMainDeliveryDateTooLarge" text="Escolha uma data de entrega durante os próximos #days# dias." translationStatus="7"/>
         <Label id="CasSdoMainDeliveryDateTooSmall" text="Escolha uma data de entrega que seja pelo menos daqui a #days# dias úteis." translationStatus="7"/>

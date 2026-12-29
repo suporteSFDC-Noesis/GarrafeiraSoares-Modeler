@@ -136,6 +136,13 @@
               <Binding target="Value" binding="ProcessContext::MainBO.gasoDueDate" bindingMode="TWO_WAY" />
             </Bindings>
           </DatePickerField>
+          <!-- GASO US 61629: condição de pagamento do cliente, a que vai para o Artsoft e define o vencimento -->
+          <InputArea name="GASOPaymentCondition" disabled="true">
+            <Bindings>
+              <Resource target="Label" type="Label" defaultLabel="Condição de Pagamento" id="GASOPaymentConditionId" />
+              <Binding target="Value" binding="ProcessContext::MainBO.luOrderer.gasoPaymentConditionText" bindingMode="ONE_WAY" />
+            </Bindings>
+          </InputArea>
           <InputArea name="GASOExternalId" disabled="true">
             <Bindings>
               <Resource target="Label" type="Label" defaultLabel="ID Artsoft" id="GASOExternalIdId" />
