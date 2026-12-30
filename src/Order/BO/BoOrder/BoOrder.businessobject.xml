@@ -354,6 +354,7 @@
     <Validation name="validateOrderValue"/>
     <Validation name="validateDeliveryDate"/>
     <Validation name="myValidateGasoDueDate"/>
+    <Validation name="myValidateGasoCredit"/>
     <Validation name="validateOrderItem"/>
     <Validation name="validateOrder"/>
     <Validation name="validateInventory"/>

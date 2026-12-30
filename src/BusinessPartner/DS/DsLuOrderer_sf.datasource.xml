@@ -13,6 +13,12 @@
     <Attribute name="paymentMode" table="Account_Extension__c" column="Payment_Mode__c" />
     <Attribute name="gasoVat" table="Account" column="GASO_VAT__c" />
     <DerivedAttribute name="gasoPaymentDays" value="CASE Account.GASO_PaymentCondition__c WHEN '2' THEN 30 WHEN '3' THEN 45 WHEN '4' THEN 45 WHEN '5' THEN 60 WHEN '6' THEN 90 WHEN '7' THEN 7 WHEN '15' THEN 15 WHEN '1' THEN 0 WHEN '20' THEN 0 WHEN '0' THEN 0 ELSE -1 END" />
+    <Attribute name="gasoPaymentCondition" table="Account" column="GASO_PaymentCondition__c" />
+    <DerivedAttribute name="gasoPaymentConditionText" value="CASE Account.GASO_PaymentCondition__c WHEN '1' THEN 'P.P.' WHEN '2' THEN '30 DIAS' WHEN '3' THEN '45 DIAS' WHEN '4' THEN '45 DIAS' WHEN '5' THEN '60 DIAS' WHEN '6' THEN '90 DIAS' WHEN '7' THEN '7 DIAS' WHEN '15' THEN '15 DIAS' WHEN '20' THEN 'P.P.*' WHEN '0' THEN '0' ELSE '' END" />
+    <Attribute name="gasoAction" table="Account" column="GASO_Action__c" />
+    <DerivedAttribute name="gasoActionText" value="CASE Account.GASO_Action__c WHEN '00' THEN '00 Normal' WHEN '01' THEN '01 Registo Inativo' WHEN '02' THEN '02 Plafond Confirmado' WHEN '03' THEN '03 Plafond Rigoroso' WHEN '04' THEN '04 Conta Confirmada' WHEN '05' THEN '05 Conta em Alerta' WHEN '06' THEN '06 Conta Cortada' WHEN '07' THEN '07 Conta em Contencioso' ELSE IFNULL(Account.GASO_Action__c, '') END" />
+    <Attribute name="gasoOrderCredit" table="Account" column="GASO_OrderCredit__c" />
+    <DerivedAttribute name="gasoPendingOrders" value="IFNULL((SELECT SUM(IFNULL(PendingOrder.Gross_Total_Value__c, 0)) FROM Order__c PendingOrder INNER JOIN Account PendingAccount ON PendingAccount.Id = PendingOrder.Order_Account__c WHERE PendingOrder.IsDeleted &lt;&gt; '1' AND IFNULL(PendingOrder.Phase__c, '') NOT IN ('Initial', 'Canceled', 'Closed', 'Voided') AND IFNULL(PendingOrder.GASO_SyncStatus__c, '') NOT IN ('Integrated', 'Error') AND (PendingOrder._syncStatus IN (1, 2) OR IFNULL(PendingOrder.GASO_SyncStatus__c, '') IN ('New', 'Pending')) AND (CASE WHEN PendingAccount.GASO_ThirdType__c = 'Branch' AND IFNULL(PendingAccount.GASO_ParentClient__c, '') &lt;&gt; '' THEN PendingAccount.GASO_ParentClient__c ELSE PendingAccount.Id END) = (CASE WHEN Account.GASO_ThirdType__c = 'Branch' AND IFNULL(Account.GASO_ParentClient__c, '') &lt;&gt; '' THEN Account.GASO_ParentClient__c ELSE Account.Id END)), 0)" />
   </Attributes>
   <Entities>
     <Entity name="Account" alias="" idAttribute="Id" />

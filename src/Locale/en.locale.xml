@@ -4176,6 +4176,8 @@
         <Label id="GasoDueDateEmpty" text="Please enter the due date." translationStatus="7"/>
         <Label id="GasoDueDateBeforeToday" text="The due date cannot be earlier than today." translationStatus="7"/>
         <Label id="GasoDueDateTooLarge" text="The due date must be within the payment term (#days# days): #maxDate# at the latest." translationStatus="7"/>
+        <Label id="GasoCreditBlockedAction" text="The customer's financial situation (#action#) does not allow creating or submitting orders." translationStatus="7"/>
+        <Label id="GasoCreditExceeded" text="The order total (#total# €) exceeds the customer's available credit (#available# €), which deducts from the available balance the orders already sent that ArtSoft has not deducted yet. Reduce the order or submit a Credit Change Request." translationStatus="7"/>
         <Label id="CasSdoDeliveryDateNull" text="Please enter a delivery date." translationStatus="7"/>
         <Label id="CasSdoMainDeliveryDateTooLarge" text="Please choose a delivery date during the next #days# days." translationStatus="7"/>
         <Label id="CasSdoMainDeliveryDateTooSmall" text="Choose a delivery date that is at least #days# workdays in the future." translationStatus="7"/>
